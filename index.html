@@ -518,10 +518,13 @@ body.view-map #tlSlider{flex:1;min-width:80px;accent-color:#3b82f6;cursor:pointe
 body.view-map #tlLabel{font-size:11px;font-weight:700;white-space:nowrap;font-family:'JetBrains Mono',monospace;color:var(--hud-muted);}
 
 @media (max-width:1250px){
-  body.view-map .hud-cap.status{display:none;}
+  body.view-map .hud-cap.status,
+  body.view-map .hud-cap.emergency{display:none;}
   body.view-map .lbl-opt{display:none;}
+  body.view-map #hudBrand{width:min(440px, calc(100vw - 440px));}
 }
 @media (max-width:900px){
+  body.view-map #hudBrand{width:calc(100vw - 138px);min-width:0;}
   body.view-map #hudTopRight{top:68px;}
   body.view-map #zoomHost{top:118px;}
   body.view-map #hudLeft{top:122px;}
@@ -721,7 +724,9 @@ body.dark .l-ico-moon{display:none;} body.light .l-ico-sun{display:none;}
 
 /* Tombol Kembali di peta + geser brand */
 body.view-map #hudBack{position:fixed;top:14px;left:14px;z-index:1100;height:46px;padding:0 18px;}
-body.view-map #hudBrand{left:124px;width:min(480px,calc(100vw - 138px));}
+body.view-map #hudBrand{left:124px;width:min(440px,calc(100vw - 690px));min-width:260px;}
+@media (max-width:1250px){body.view-map #hudBrand{width:min(440px,calc(100vw - 440px));}}
+@media (max-width:900px){body.view-map #hudBrand{width:calc(100vw - 138px);min-width:0;}}
 </style>
 <style id="liquid-glass">
 /* ══════════ LIQUID GLASS — token bersama ══════════ */
